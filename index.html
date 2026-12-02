@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bite</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>bite</h1>
+<p class="desc">Checks whether the &quot;fixed&quot; in your AI coding agent&#x27;s commits is true. It takes e</p>
+<div class="forknote">This is a fork of <a href="https://github.com/connabyss/bite">connabyss/bite</a>, kept for reference and contributions. It is not an original project.</div>
+<article><div align="center">
+<themed-picture data-catalyst-inline="true"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/connabyss/bite/main/assets/bite-header-dark.png">
+  <img alt="Bite" src="https://raw.githubusercontent.com/connabyss/bite/main/assets/bite-header-light.png" width="280">
+</picture></themed-picture>
+<h3>Would your tests catch it if the bug came back?</h3>
+<p>Bite checks whether an AI coding agent's "fixed" is actually true.<br><br>
+It takes each fix back out of a copy of your project and runs your tests. Free, no key.</p>
+<p><a href="https://pypi.org/project/bite-check/" rel="nofollow"><img src="https://camo.githubusercontent.com/163fecd1c4564039136636c6fc719b1bac844f6078ced2baba97ae1c29c3c27d/68747470733a2f2f696d672e736869656c64732e696f2f707970692f762f626974652d636865636b3f6c6162656c3d5079504926636f6c6f723d323432393266" alt="PyPI" data-canonical-src="https://img.shields.io/pypi/v/bite-check?label=PyPI&amp;color=24292f" style="max-width: 100%;"></a><br>
+<a href="https://pypi.org/project/bite-check/" rel="nofollow"><img src="https://camo.githubusercontent.com/3d1eb3ddbddb600d81988e212393c578fb0ace559a23a4984767a7440bc279ab/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f707974686f6e2d332e31302532422d323432393266" alt="Python" data-canonical-src="https://img.shields.io/badge/python-3.10%2B-24292f" style="max-width: 100%;"></a><br>
+<a href="https://github.com/connabyss/bite/actions/workflows/tests.yml"><img src="https://camo.githubusercontent.com/b21ef4adf5b1d3e98b26d37d0f766d5919cfcaa21b702c04e66e2894f24fa732/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f616374696f6e732f776f726b666c6f772f7374617475732f636f6e6e61627973732f626974652f74657374732e796d6c3f6272616e63683d6d61696e266c6162656c3d7465737473" alt="Tests" data-canonical-src="https://img.shields.io/github/actions/workflow/status/connabyss/bite/tests.yml?branch=main&amp;label=tests" style="max-width: 100%;"></a><br>
+<a href="https://github.com/connabyss/bite/blob/main/LICENSE"><img src="https://camo.githubusercontent.com/9c1a8b1aab8fa4b6d63e0c2323f2ad2450a9104e5d91a237d94d1bcb4c62b98a/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d323432393266" alt="License: MIT" data-canonical-src="https://img.shields.io/badge/license-MIT-24292f" style="max-width: 100%;"></a><br>
+<a href="https://glama.ai/mcp/servers/connabyss/bite" rel="nofollow"><img src="https://camo.githubusercontent.com/f2e6c0938387978d182052f28e2afbed9a39bf73a312310c40cf6baae7f24f98/68747470733a2f2f676c616d612e61692f6d63702f736572766572732f636f6e6e61627973732f626974652f6261646765732f73636f72652e737667" alt="connabyss/bite MCP server" data-canonical-src="https://glama.ai/mcp/servers/connabyss/bite/badges/score.svg" style="max-width: 100%;"></a></p>
+<p><a href="https://codespaces.new/connabyss/bite?quickstart=1" rel="nofollow"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces" style="max-width: 100%;"></a><br><br>
+<sub>Try it in your browser, no install</sub></p>
+<p><a href="#try-it-now">Try it</a> · <a href="https://github.com/connabyss/bite/blob/main/docs/install.md">Install guide</a> · <a href="https://github.com/connabyss/bite/blob/main/docs/pull-requests.md">GitHub Action</a> · <a href="https://github.com/connabyss/bite/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/connabyss/bite/discussions">Discussions</a> · <a href="https://github.com/connabyss/bite/blob/main/CONTRIBUTING.md">Contribute</a></p>
+<p><sub>Read this in: <a href="https://github.com/connabyss/bite/blob/main/docs/i18n/README.vi.md">Tiếng Việt</a> · <a href="https://github.com/connabyss/bite/blob/main/docs/i18n/README.es.md">Español</a> · <a href="https://github.com/connabyss/bite/blob/main/docs/i18n/README.zh-CN.md">简体中文</a></sub></p>
+</div>
+<br>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/connabyss/bite/main/assets/bite-catch.svg"><img alt="A real catch, rerun: a Claude commit in prosemirror-py said it fixed a memory leak. Its own 466 tests pass; Bite's test of the claim fails with assert 1 == 0. The fix was merged upstream." src="https://raw.githubusercontent.com/connabyss/bite/main/assets/bite-catch.svg" width="760" style="max-width: 100%;"></a></p>
+<h2>Try it now</h2>
+<p>Free, no key, and it never changes your files. You need Python 3.10 or newer and git. Paste these two lines into<br>
+any terminal (PowerShell, cmd, Terminal):</p>
+<pre class="notranslate"><code class="notranslate">python -m pip install bite-check
+python -m bite_check --free
+</code></pre>
+<p>Outside a project, Bite first shows a demo on a tiny made-up one:</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/connabyss/bite/main/assets/bite-demo.svg"><img alt="bite --demo: one fix is noticed by a test, the other has no test at all" src="https://raw.githubusercontent.com/connabyss/bite/main/assets/bite-demo.svg" width="760" style="max-width: 100%;"></a></p>
+<p>To check your own project, type the second line<br>
+and a space, drag your project's folder into the window (that types its path), and press Enter.</p>
+<p><strong>No install at all:</strong> <a href="https://codespaces.new/connabyss/bite?quickstart=1" rel="nofollow">open Bite in GitHub Codespaces</a><br>
+(the button at the top) opens a terminal in your browser with Bite already installed. Type <code class="notranslate">bite --demo</code>, or check a famous project<br>
+straight from its link: <code class="notranslate">bite --free https://github.com/pallets/click</code>. (Codespaces runs on your GitHub account's<br>
+free monthly hours.)</p>
+<p>Any project on GitHub, GitLab, Codeberg or Bitbucket works from its link, on your own computer too:<br>
+<code class="notranslate">python -m bite_check --free https://github.com/OWNER/NAME</code>. Bite clones it into a folder of its own and runs its<br>
+tests there, which runs that project's code, so check only projects you'd run yourself.</p>
+<p>Other ways: <code class="notranslate">pipx run bite-check --free</code> or <code class="notranslate">uvx bite-check --free</code> (one line, no install; on Linux or a Mac, use one<br>
+of these if pip says "externally managed"). Commits never say "fix"? Add <code class="notranslate">--any</code>. To keep a <code class="notranslate">bite</code> command installed:<br>
+<a href="https://github.com/connabyss/bite/blob/main/docs/install.md">install guide</a>.</p>
+<h2>Why you need this</h2>
+<p>When an AI fixes a bug for you, it often says "Fixed, and I added a test." If you don't read code, you can't tell<br>
+if that's true.</p>
+<p>A test is a tiny robot that checks one thing and shouts when it's wrong. Bite puts the old bug back on purpose and<br>
+watches whether any test shouts. It's like testing a smoke alarm with real smoke instead of trusting the little<br>
+green light.</p>
+<p>If a test shouts, that fix is guarded. If they all stay quiet, the bug could come back and nobody would notice.<br>
+Bite names that fix, so you can tell your AI: "add a test that fails without this fix."</p>
+<p><code class="notranslate">bite --demo</code> shows both cases on a tiny made-up shop:</p>
+<pre class="notranslate"><code class="notranslate">  9661edcf ✅ noticed by test_discount_never_below_zero Fix discounts over 100% making the price negative
+  e5c329ec ⚠️ NO TEST NOTICED           Fix totals showing long decimals like 0.30000000000000004
+</code></pre>
+<blockquote>
+<p><strong>Bite does this:</strong> takes each recent fix back out of a copy of your project, runs your tests, and tells you<br>
+whether any test noticed. It never changes your files or pushes anything.</p>
+<p><strong>You decide that:</strong> whether to add the missing test, or leave it because the change didn't need one (a rename,<br>
+a tidy-up). A ✅ means a test would catch that fix breaking. It doesn't prove the code has no other bugs.</p>
+</blockquote>
+<p>Works with pytest, npm test, cargo test, go test, dotnet test, Maven and Gradle (Java and Kotlin).<br>
+Full list: <a href="https://github.com/connabyss/bite/blob/main/SUPPORTS.md">SUPPORTS.md</a>.<br>
+How Bite differs from coverage and mutation testing: <a href="https://github.com/connabyss/bite/blob/main/docs/comparison.md">Bite, mutmut and coverage</a>.</p>
+<h2>Everything else Bite can do</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>What</th>
+<th>How</th>
+<th>More</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check every pull request</td>
+<td>Add the GitHub Action (below) or the <a href="https://github.com/apps/bite-check">bite-check app</a></td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/pull-requests.md">Pull requests</a></td>
+</tr>
+<tr>
+<td>Check Claude's "fixed" the moment it says it</td>
+<td><code class="notranslate">/plugin marketplace add connabyss/bite</code>, then <code class="notranslate">/plugin install bite-check@bite</code> (and <code class="notranslate">fixed-or-not@bite</code> for the skill and <code class="notranslate">/bite</code>)</td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/live.md">Live checks</a></td>
+</tr>
+<tr>
+<td>Same, in Cursor, Copilot, Codex, Windsurf, Gemini CLI</td>
+<td><code class="notranslate">bite mcp</code></td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/live.md#check-the-fixed-live-in-any-coding-ai">Live checks</a></td>
+</tr>
+<tr>
+<td>Teach any coding AI to prove its fixes (a free skill)</td>
+<td><code class="notranslate">npx skills add connabyss/bite</code></td>
+<td><a href="https://github.com/connabyss/bite/blob/main/skills/bite-verify-fix/SKILL.md">The skill</a> · also <a href="https://www.agensi.io/skills/bite-verify-ai-fixes" rel="nofollow">on Agensi</a></td>
+</tr>
+<tr>
+<td>Ask in plain words</td>
+<td><code class="notranslate">bite ask "is last week's login fix guarded?"</code></td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/ask.md">Ask</a></td>
+</tr>
+<tr>
+<td>Catch a fix a later commit quietly undid</td>
+<td>Built into every free check</td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/comeback.md">Comeback alarm</a></td>
+</tr>
+<tr>
+<td>Write the missing test (your own key)</td>
+<td><code class="notranslate">bite --write-tests</code></td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/pull-requests.md#have-bite-write-the-missing-test-opt-in-your-own-key">Write tests</a></td>
+</tr>
+<tr>
+<td>Score, badge, JSON for scripts</td>
+<td><code class="notranslate">bite --json</code></td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/score-and-results.md">Score and results</a></td>
+</tr>
+<tr>
+<td>Speed up a slow check</td>
+<td><code class="notranslate">bite --free --jobs 4</code> (not with pytest <code class="notranslate">-n auto</code>: it's slower)</td>
+<td><a href="https://github.com/connabyss/bite/blob/main/docs/install.md#when-a-check-is-slow">When a check is slow</a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p><strong>The pull request check.</strong> Add this as <code class="notranslate">.github/workflows/bite.yml</code>. It runs the free check on each pull<br>
+request's commits and fails when a change can be taken back out and your tests still pass. No key, no cost.</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">name</span>: <span class="pl-s">bite</span>
+<span class="pl-ent">on</span>: <span class="pl-s">pull_request</span>
+<span class="pl-ent">permissions</span>:
+  <span class="pl-ent">contents</span>: <span class="pl-s">read</span>
+  <span class="pl-ent">pull-requests</span>: <span class="pl-s">write</span>
+<span class="pl-ent">jobs</span>:
+  <span class="pl-ent">bite</span>:
+    <span class="pl-ent">runs-on</span>: <span class="pl-s">ubuntu-latest</span>
+    <span class="pl-ent">steps</span>:
+      - <span class="pl-ent">uses</span>: <span class="pl-s">actions/checkout@v7</span>
+        <span class="pl-ent">with</span>:
+          <span class="pl-ent">ref</span>: <span class="pl-s">${{ github.event.pull_request.head.sha }}</span>
+          <span class="pl-ent">fetch-depth</span>: <span class="pl-c1">0</span>
+      <span class="pl-c"><span class="pl-c">#</span> install what your tests need here, e.g. for Python:</span>
+      - <span class="pl-ent">uses</span>: <span class="pl-s">actions/setup-python@v7</span>
+      - <span class="pl-ent">run</span>: <span class="pl-s">python -m pip install pytest -r requirements.txt</span>
+      - <span class="pl-ent">uses</span>: <span class="pl-s">connabyss/bite@v1.0.9</span></pre></div>
+<p><strong>The paid step (optional).</strong> With your own Anthropic API key, Bite writes one small test of a commit's exact<br>
+claim and runs it; <code class="notranslate">--budget</code> caps what a run spends ($1 by default). It runs on Anthropic's Agent SDK, so it needs<br>
+an API key and never uses a Claude login or plan (Anthropic's Agent SDK rule:<br>
+<a href="https://code.claude.com/docs/en/agent-sdk/overview" rel="nofollow">https://code.claude.com/docs/en/agent-sdk/overview</a>). Setup: <a href="https://github.com/connabyss/bite/blob/main/docs/install.md">install guide</a>.</p>
+<h2>Updating Bite</h2>
+<p><code class="notranslate">bite --version</code> says when a newer one is out. This line always gets the newest version:</p>
+<pre class="notranslate"><code class="notranslate">pipx install --force bite-check --pip-args="--no-cache-dir"
+</code></pre>
+<p>Installed with pip? <code class="notranslate">python -m pip install --upgrade --no-cache-dir bite-check</code>. Why not <code class="notranslate">pipx upgrade</code>:<br>
+<a href="https://github.com/connabyss/bite/blob/main/docs/install.md#updating-bite">install guide</a>. What changed: <a href="https://github.com/connabyss/bite/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+<h2>Does it work?</h2>
+<p>In <a href="https://github.com/fellowapp/prosemirror-py">prosemirror-py</a>, a Claude commit said it fixed a memory leak.<br>
+Bite wrote a test of that claim: it fails on that commit and on today's code. After 20,000 documents the cache<br>
+still held all 20,000, using 35 MB. The tested fix was merged upstream. (<a href="https://github.com/connabyss/bite/blob/main/docs/track-record.md#the-catch-that-shows-what-its-for">The full story</a>.)</p>
+<blockquote>
+<p>"Reverting the claimed fix and making the change prove itself under a real test is exactly the kind of check that<br>
+should exist for every "fixed" commit."</p>
+<p>— <a href="https://zdravkov.info" rel="nofollow">Ivan Zdravkov</a>, <a href="https://dev.to/izdravkov/comment/3jdej" rel="nofollow">on DEV</a></p>
+</blockquote>
+<p>Famous repos Bite has checked with <code class="notranslate">bite --free</code> (Oct 30-31, 2026):</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Project</th>
+<th>Language</th>
+<th>Changes checked</th>
+<th>Noticed by a test</th>
+<th>Real gaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Textualize/rich">Rich</a></td>
+<td>Python</td>
+<td>37</td>
+<td>15</td>
+<td>1 small: <a href="https://github.com/Textualize/rich/commit/a9c4aaba"><code class="notranslate">&lt;kbd&gt;</code> keys in Markdown</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/pallets/click">Click</a></td>
+<td>Python</td>
+<td>37</td>
+<td>30</td>
+<td>1 small: <a href="https://github.com/pallets/click/commit/405a5481"><code class="notranslate">help</code> on custom setting types</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ljharb/qs">qs</a></td>
+<td>JavaScript</td>
+<td>40</td>
+<td>40</td>
+<td>none ✅</td>
+</tr>
+<tr>
+<td><a href="https://github.com/go-chi/chi">chi</a></td>
+<td>Go</td>
+<td>27</td>
+<td>22</td>
+<td>1 small: <a href="https://github.com/go-chi/chi/commit/d7b767bc">XML compression</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/serde-rs/json">serde_json</a></td>
+<td>Rust</td>
+<td>16</td>
+<td>12</td>
+<td>none ✅</td>
+</tr>
+<tr>
+<td><a href="https://github.com/FluentValidation/FluentValidation">FluentValidation</a></td>
+<td>C#</td>
+<td>9</td>
+<td>5</td>
+<td>none ✅</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>More: <a href="https://github.com/connabyss/bite/blob/main/SCOREBOARD.md">the full scoreboard</a> (20 projects, 5 languages),<br>
+and <a href="https://github.com/connabyss/bite/blob/main/docs/track-record.md#fixed-or-merged-upstream">bugs fixed or merged upstream</a> in pyclibrary,<br>
+drf-pydantic, django-tailwind-cli, west, mizani, pamqp and more.</p>
+<p>Bite is listed on <a href="https://github.com/cleder/awesome-python-testing">awesome-python-testing</a> and<br>
+<a href="https://github.com/TheJambo/awesome-testing">awesome-testing</a>.</p>
+<h2>Limits, plainly</h2>
+<ul>
+<li><strong>Most claims hold.</strong> Across all rounds so far, Bite tested 137 "fixed" claims that it could run tests for (all from commits made with Claude Code, the AI those rounds looked at). 8 were false (about 1 in 17), and 4 of those were still broken on today's code. On well-reviewed projects it usually finds nothing, and that's the right answer.</li>
+<li><strong>Quiet is not a pass.</strong> Bite only shows a failing test that the second check calls fair and real. That second check has thrown out more than 10 failing tests that weren't. A claim that holds proves that one claim, not that the commit has no other bugs.</li>
+<li><strong>It needs the project's tests to run.</strong> If they don't run on a clean copy, Bite can't check that commit.</li>
+<li><strong>Finding new bugs is weaker than checking claims.</strong> In a 10-project overnight search, two blind AI judges rated 21 of 22 proven fixes as real bugs and none as wrong, but Bite found only 1 of the 10 bugs the maintainers fixed soon after.</li>
+<li><strong>Small samples, AI judges.</strong> The judges read code without running it. The human checks are the maintainers' fixes and merges listed above.</li>
+</ul>
+<h2>Join in</h2>
+<p><strong>Looking for your first open-source PR?</strong> These <a href="https://github.com/connabyss/bite/labels/good%20first%20issue">good first issues</a><br>
+are small, and each one says where to look and when it's done. Comment on one to claim it. Or try to<br>
+<a href="https://github.com/connabyss/bite/issues/156" data-hovercard-type="issue" data-hovercard-url="/connabyss/bite/issues/156/hovercard">get a fix past Bite</a>: a "fix" it treats as tested when it isn't.</p>
+<blockquote>
+<p><strong>Ways past Bite reported so far: none.</strong> Find one and your name, the method, and the test that now catches it<br>
+go here. (<a href="https://github.com/connabyss/bite/blob/main/TRICKS.md#your-turn-fool-bite">How to enter</a>. Bite's own 2 known blind spots are in<br>
+<a href="https://github.com/connabyss/bite/blob/main/TRICKS.md#still-fools-bite">Still fools Bite</a>, so they don't count.)</p>
+</blockquote>
+<p>Bug reports, fixes and AI-assisted PRs are all welcome: <a href="https://github.com/connabyss/bite/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a><br>
+has the one-minute setup. If Bite flagged something wrongly, or missed a claim you know was false, please<br>
+<a href="https://github.com/connabyss/bite/issues/new/choose">open an issue</a>. To check one of Bite's claims yourself, or to<br>
+rerun someone else's check, see <a href="https://github.com/connabyss/bite/blob/main/CASES.md">CASES.md</a>. Questions and ideas go in<br>
+<a href="https://github.com/connabyss/bite/discussions">Discussions</a>.</p>
+<h2>Made by these people</h2>
+<p>Thank you to everyone who has helped make Bite. Want to be here? Pick a<br>
+<a href="https://github.com/connabyss/bite/labels/good%20first%20issue">good first issue</a>.</p>
+
+
+
+<markdown-accessiblity-table><table role="table">
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/snehaapratap"><img src="https://avatars.githubusercontent.com/u/170080122?v=4?s=80" width="80px;" alt="snehaapratap" style="max-width: 100%;"><br><sub><b>snehaapratap</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=snehaapratap" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/gauravjangra3165"><img src="https://avatars.githubusercontent.com/u/300753752?v=4?s=80" width="80px;" alt="gauravjangra3165" style="max-width: 100%;"><br><sub><b>gauravjangra3165</b></sub></a><br><a href="#infra-gauravjangra3165" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/bfs2021"><img src="https://avatars.githubusercontent.com/u/101915083?v=4?s=80" width="80px;" alt="bfs2021" style="max-width: 100%;"><br><sub><b>bfs2021</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=bfs2021" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a target="_blank" rel="noopener noreferrer nofollow" href="https://avatars.githubusercontent.com/u/40535627?v=4?s=80"><img src="https://avatars.githubusercontent.com/u/40535627?v=4?s=80" width="80px;" alt="HarshRajSinghania" style="max-width: 100%;"></a><br><sub><b>HarshRajSinghania</b></sub><br><a href="https://github.com/connabyss/bite/commits?author=HarshRajSinghania" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/hrithiksaini99"><img src="https://avatars.githubusercontent.com/u/49943287?v=4?s=80" width="80px;" alt="hrithiksaini99" style="max-width: 100%;"><br><sub><b>hrithiksaini99</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=hrithiksaini99" title="Code">💻</a> <a href="https://github.com/connabyss/bite/commits?author=hrithiksaini99" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/The-Aizen-404"><img src="https://avatars.githubusercontent.com/u/245661236?v=4?s=80" width="80px;" alt="The-Aizen-404" style="max-width: 100%;"><br><sub><b>The-Aizen-404</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=The-Aizen-404" title="Code">💻</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/SatriaBagusNurhadianto"><img src="https://avatars.githubusercontent.com/u/237350863?v=4?s=80" width="80px;" alt="SatriaBagusNurhadianto" style="max-width: 100%;"><br><sub><b>SatriaBagusNurhadianto</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=SatriaBagusNurhadianto" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a target="_blank" rel="noopener noreferrer nofollow" href="https://avatars.githubusercontent.com/u/341071524?v=4?s=80"><img src="https://avatars.githubusercontent.com/u/341071524?v=4?s=80" width="80px;" alt="hamid-digitalmarketer" style="max-width: 100%;"></a><br><sub><b>hamid-digitalmarketer</b></sub><br><a href="https://github.com/connabyss/bite/commits?author=hamid-digitalmarketer" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/zheng-guannan577"><img src="https://avatars.githubusercontent.com/u/349123998?v=4?s=80" width="80px;" alt="zheng-guannan577" style="max-width: 100%;"><br><sub><b>zheng-guannan577</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=zheng-guannan577" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/AneesFathima-A"><img src="https://avatars.githubusercontent.com/u/158535421?v=4?s=80" width="80px;" alt="AneesFathima-A" style="max-width: 100%;"><br><sub><b>AneesFathima-A</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=AneesFathima-A" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/abhishekrajv7-cmd"><img src="https://avatars.githubusercontent.com/u/319123761?v=4?s=80" width="80px;" alt="abhishekrajv7-cmd" style="max-width: 100%;"><br><sub><b>abhishekrajv7-cmd</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=abhishekrajv7-cmd" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/TheLioN25"><img src="https://avatars.githubusercontent.com/u/275329794?v=4?s=80" width="80px;" alt="TheLioN25" style="max-width: 100%;"><br><sub><b>TheLioN25</b></sub></a><br><a href="https://github.com/connabyss/bite/commits?author=TheLioN25" title="Code">💻</a></td>
+    </tr>
+  </tbody>
+</table></markdown-accessiblity-table>
+
+
+
+<h2>Want it done for you?</h2>
+<p>Rather not set it up yourself? Email <a href="mailto:connabyss.code@proton.me">connabyss.code@proton.me</a> with a link to your<br>
+repo, and I'll run Bite on it and send you the report.</p>
+<h2>Sponsors</h2>
+<p>Bite is free and stays free. If it saved you from a false "fixed", you can<br>
+<a href="https://github.com/sponsors/connabyss">sponsor its maker</a> and keep it improving.</p>
+
+<p>Monthly sponsors: none yet. Be the first.</p>
+<hr>
+<p>Also by me: <a href="https://connabyss.github.io/cold-case/" rel="nofollow">Cold Case Unit</a>, which opens a murder case on every GitHub project its owner walked away from.</p>
+<p>MIT licensed.</p></article>
+<footer><a href="https://github.com/ZiadtahaM/bite">View on GitHub</a></footer>
+</main></body></html>
